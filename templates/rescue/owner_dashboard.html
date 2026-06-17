@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Owner Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h2>Owner Dashboard</h2>
+    <p class="text-muted">
+        Welcome, {{ request.user.username }}
+    </p>
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h3>{{ total_vehicles }}</h3>
+                <p class="mb-0">My Vehicles</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h3>{{ total_requests }}</h3>
+                <p class="mb-0">Repair Requests</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body text-center">
+                <h3>{{ completed_requests }}</h3>
+                <p class="mb-0">Completed Repairs</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="card shadow-sm mt-4">
+    <div class="card-header">
+        Recent Requests
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-striped">
+
+            <thead>
+                <tr>
+                    <th>Mechanic</th>
+                    <th>Vehicle</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for request in recent_requests %}
+                <tr>
+                    <td>{{ request.mechanic.name }}</td>
+                    <td>{{ request.vehicle }}</td>
+                    <td>{{ request.get_status_display }}</td>
+                    <td>{{ request.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">
+                        No requests found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}
